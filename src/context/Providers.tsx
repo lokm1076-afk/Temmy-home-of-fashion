@@ -25,10 +25,10 @@ export function Providers({ children }: { children: ReactNode }) {
       setSettings({ store: m.store ?? {}, theme: m.theme ?? {}, payments: m.payments ?? {}, menu: m.menu ?? [], pixels: m.pixels ?? {}, social: social ?? [], ready: true });
       const t = m.theme ?? {};
       const root = document.documentElement.style;
-      if (t.primary) root.setProperty("--c-primary", t.primary);
-      if (t.accent) root.setProperty("--c-accent", t.accent);
-      if (t.background) root.setProperty("--c-bg", t.background);
-      if (t.surface) root.setProperty("--c-surface", t.surface);
+      if (t.primary) root.setProperty("--c-primary", rgb(t.primary));
+      if (t.accent) root.setProperty("--c-accent", rgb(t.accent));
+      if (t.background) root.setProperty("--c-bg", rgb(t.background));
+      if (t.surface) root.setProperty("--c-surface", rgb(t.surface));
       if (m.store?.name) document.title = m.store.name;
       initPixels(m.pixels ?? {});
     })();
@@ -70,3 +70,8 @@ export const track = (event: string, data?: object) => {
   const w = window as any;
   try { w.fbq?.("track", event, data); w.ttq?.track(event, data); } catch { /* ignore */ }
 };
+
+function rgb(h: string) {
+  const m = h.replace("#", "").match(/.{2}/g);
+  return m ? m.slice(0, 3).map((x) => parseInt(x, 16)).join(" ") : h;
+}

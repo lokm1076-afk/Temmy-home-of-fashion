@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "var(--c-primary)",
-        blush: "var(--c-accent)",
-        sand: "var(--c-bg)",
-        card: "var(--c-surface)",
+        ink: "rgb(var(--c-primary) / <alpha-value>)",
+        blush: "rgb(var(--c-accent) / <alpha-value>)",
+        sand: "rgb(var(--c-bg) / <alpha-value>)",
+        card: "rgb(var(--c-surface) / <alpha-value>)",
       },
       fontFamily: {
         display: ['"Playfair Display"', "serif"],
